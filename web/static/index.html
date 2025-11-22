@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Password Generator</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <button class="theme-toggle" id="theme-toggle" title="Toggle Theme">
+            <i class="fas fa-moon"></i>
+        </button>
+
+        <header>
+            <h1>Secure Password Generator</h1>
+            <p>Professional-grade security with cryptographic randomness</p>
+        </header>
+
+        <main>
+            <!-- Password Generator Card -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-key"></i>
+                    <h2>Password Generator</h2>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="length">Length</label>
+                        <input type="number" id="length" value="16" min="8" max="128">
+                    </div>
+                    <div class="form-group">
+                        <label for="count">Count</label>
+                        <input type="number" id="count" value="1" min="1" max="50">
+                    </div>
+                    <div class="form-group">
+                        <label for="preset">Preset</label>
+                        <select id="preset">
+                            <option value="">Custom Configuration</option>
+                            <option value="default">Default (Balanced)</option>
+                            <option value="admin">Admin (High Security)</option>
+                            <option value="human">Human Readable</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="checkbox-grid">
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="lowercase" checked>
+                        <label for="lowercase">Lowercase (a-z)</label>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="uppercase" checked>
+                        <label for="uppercase">Uppercase (A-Z)</label>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="digits" checked>
+                        <label for="digits">Digits (0-9)</label>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="symbols" checked>
+                        <label for="symbols">Symbols (!@#$)</label>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="exclude-ambiguous">
+                        <label for="exclude-ambiguous">No Ambiguous</label>
+                    </div>
+                </div>
+
+                <button class="btn" id="generate-password-btn">
+                    <i class="fas fa-bolt"></i> Generate Password
+                </button>
+
+                <div id="password-results"></div>
+            </div>
+
+            <!-- Passphrase Generator Card -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-quote-left"></i>
+                    <h2>Passphrase Generator</h2>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="words">Number of Words</label>
+                        <input type="number" id="words" value="4" min="3" max="20">
+                    </div>
+                    <div class="form-group">
+                        <label for="separator">Separator</label>
+                        <input type="text" id="separator" value="-" maxlength="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="phrase-count">Count</label>
+                        <input type="number" id="phrase-count" value="1" min="1" max="50">
+                    </div>
+                </div>
+
+                <div class="checkbox-grid">
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="capitalize">
+                        <label for="capitalize">Capitalize Words</label>
+                    </div>
+                </div>
+
+                <button class="btn" id="generate-passphrase-btn">
+                    <i class="fas fa-magic"></i> Generate Passphrase
+                </button>
+
+                <div id="passphrase-results"></div>
+            </div>
+
+            <!-- History Section -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-history"></i>
+                    <h2>History</h2>
+                    <div class="header-actions">
+                        <button class="btn-icon" id="clear-history" title="Clear History">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                        <div class="dropdown">
+                            <button class="btn-icon" id="export-history" title="Export History">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <div class="dropdown-content">
+                                <a href="#" data-format="txt">Text (.txt)</a>
+                                <a href="#" data-format="json">JSON (.json)</a>
+                                <a href="#" data-format="csv">CSV (.csv)</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="history-list" class="history-list">
+                    <div class="empty-state">No history yet</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/script.js"></script>
+</body>
+
+</html>
