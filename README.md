@@ -326,4 +326,3 @@ MIT License - See LICENSE file for details
 ## Support
 
 For security issues, please report responsibly. For general questions or feature requests, please open an issue on GitHub.
-
